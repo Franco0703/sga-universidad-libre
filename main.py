@@ -1,18 +1,30 @@
 from modelos.estudiante import Estudiante
 from modelos.curso import Curso
-from modelos.matricula import Matricula
+from servicios.gestor_estudiantes import GestorEstudiantes
+from servicios.gestor_cursos import GestorCursos
 
-est = Estudiante("EST001", "Ana Ruiz", "ana@correo.com", "ING-SIS-01")
-curso = Curso("IS-101", "Programación I")
+ge = GestorEstudiantes()
+gc = GestorCursos()
 
-mat = Matricula(est, curso)
-mat.agregar_calificacion("Parcial", 4.0)
-mat.agregar_calificacion("Final", 5.0)
+ana = Estudiante("EST001", "Ana Ruiz", "ana@correo.com", "ING-SIS-01")
+luis = Estudiante("EST002", "Luis Perez", "luis@correo.com", "ING-SIS-02")
+ge.registrar(ana)
+ge.registrar(luis)
 
+curso = Curso("IS-101", "Programación I", 3, 1)  # cupo de solo 1
+gc.crear_curso(curso)
+
+mat = gc.matricular(ana, curso)
 print(mat.mostrar_info())
-print("Promedio:", mat.promedio())
 
 try:
-    mat.agregar_calificacion("Taller", 7.0)
+    gc.matricular(ana, curso)
 except ValueError as e:
     print("Error esperado:", e)
+
+try:
+    gc.matricular(luis, curso)
+except ValueError as e:
+    print("Error esperado:", e)
+
+print("Estudiantes registrados:", len(ge.listar()))
