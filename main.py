@@ -1,10 +1,13 @@
 from modelos.estudiante import Estudiante
+from modelos.docente import Docente
 
 est = Estudiante("EST001", "Ana Ruiz", "ana@correo.com", "ING-SIS-01", "Ingeniería de Sistemas")
-print(est.mostrar_info())
-print("Nombre:", est.get_nombre())
+doc = Docente("DOC001", "Dr. Lopez", "lopez@correo.com", "POO", "Magíster")
+
+for persona in (est, doc):
+    print(persona.mostrar_info())
 
 try:
-    Estudiante("EST002", "", "x@correo.com", "C2")
+    Docente("DOC002", "Maria", "maria@correo.com", "")
 except ValueError as e:
     print("Error esperado:", e)
