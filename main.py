@@ -1,16 +1,18 @@
+from modelos.estudiante import Estudiante
 from modelos.curso import Curso
-from modelos.docente import Docente
+from modelos.matricula import Matricula
 
-doc = Docente("DOC001", "Dr. Lopez", "lopez@correo.com", "POO", "Magíster")
-curso = Curso("IS-101", "Programación I", 3, 30)
+est = Estudiante("EST001", "Ana Ruiz", "ana@correo.com", "ING-SIS-01")
+curso = Curso("IS-101", "Programación I")
 
-print(curso.mostrar_info())   # sin docente todavía
+mat = Matricula(est, curso)
+mat.agregar_calificacion("Parcial", 4.0)
+mat.agregar_calificacion("Final", 5.0)
 
-curso.asignar_docente(doc)
-print(curso.mostrar_info())   # ahora con docente
-print(doc.mostrar_info())     # el docente ya cuenta 1 curso
+print(mat.mostrar_info())
+print("Promedio:", mat.promedio())
 
 try:
-    Curso("IS-102", "Bases de Datos", -3)
+    mat.agregar_calificacion("Taller", 7.0)
 except ValueError as e:
     print("Error esperado:", e)
