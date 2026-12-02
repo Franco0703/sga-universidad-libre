@@ -9,10 +9,17 @@ class CursoRepositorio:
     def guardar(self, curso):
         docente = curso.get_docente()
         docente_id = docente.get_id() if docente else None
-        sql = ("INSERT INTO cursos (codigo, nombre, creditos, cupo_maximo, docente_id) "
-               "VALUES (%s, %s, %s, %s, %s)")
-        datos = (curso.get_codigo(), curso.get_nombre(), curso.get_creditos(),
-                 curso.get_cupo_maximo(), docente_id)
+        sql = (
+            "INSERT INTO cursos (codigo, nombre, creditos, cupo_maximo, docente_id) "
+            "VALUES (%s, %s, %s, %s, %s)"
+        )
+        datos = (
+            curso.get_codigo(),
+            curso.get_nombre(),
+            curso.get_creditos(),
+            curso.get_cupo_maximo(),
+            docente_id,
+        )
         con = obtener_conexion()
         try:
             cur = con.cursor()
@@ -32,8 +39,10 @@ class CursoRepositorio:
         return curso
 
     def buscar_por_codigo(self, codigo):
-        sql = ("SELECT codigo, nombre, creditos, cupo_maximo, docente_id "
-               "FROM cursos WHERE codigo = %s")
+        sql = (
+            "SELECT codigo, nombre, creditos, cupo_maximo, docente_id "
+            "FROM cursos WHERE codigo = %s"
+        )
         con = obtener_conexion()
         try:
             cur = con.cursor()
@@ -45,8 +54,10 @@ class CursoRepositorio:
         return self._fila_a_curso(fila) if fila else None
 
     def listar_todos(self):
-        sql = ("SELECT codigo, nombre, creditos, cupo_maximo, docente_id "
-               "FROM cursos ORDER BY nombre")
+        sql = (
+            "SELECT codigo, nombre, creditos, cupo_maximo, docente_id "
+            "FROM cursos ORDER BY nombre"
+        )
         con = obtener_conexion()
         try:
             cur = con.cursor()

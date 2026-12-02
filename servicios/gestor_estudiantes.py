@@ -1,3 +1,4 @@
+"""Repositorio de cursos en MySQL."""
 class GestorEstudiantes:
     """Administra una lista de estudiantes (agregación)."""
 

@@ -1,3 +1,4 @@
+"""Repositorio de cursos en MySQL."""
 from modelos.estudiante import Estudiante
 from modelos.docente import Docente
 from modelos.curso import Curso
@@ -36,11 +37,13 @@ class Menu:
         print("4. Eliminar estudiante")
         opcion = self._pedir("Opción: ")
         if opcion == "1":
-            est = Estudiante(self._pedir("Identificación: "),
-                             self._pedir("Nombre: "),
-                             self._pedir("Email: "),
-                             self._pedir("Código: "),
-                             self._pedir("Programa: "))
+            est = Estudiante(
+                self._pedir("Identificación: "),
+                self._pedir("Nombre: "),
+                self._pedir("Email: "),
+                self._pedir("Código: "),
+                self._pedir("Programa: "),
+            )
             self.__repo_est.guardar(est)
             print("Estudiante registrado.")
         elif opcion == "2":
@@ -66,18 +69,22 @@ class Menu:
         print("3. Listar cursos")
         opcion = self._pedir("Opción: ")
         if opcion == "1":
-            doc = Docente(self._pedir("Identificación: "),
-                          self._pedir("Nombre: "),
-                          self._pedir("Email: "),
-                          self._pedir("Especialidad: "),
-                          self._pedir("Título: "))
+            doc = Docente(
+                self._pedir("Identificación: "),
+                self._pedir("Nombre: "),
+                self._pedir("Email: "),
+                self._pedir("Especialidad: "),
+                self._pedir("Título: "),
+            )
             self.__repo_doc.guardar(doc)
             print("Docente registrado.")
         elif opcion == "2":
-            curso = Curso(self._pedir("Código: "),
-                          self._pedir("Nombre: "),
-                          self._pedir_entero("Créditos: "),
-                          self._pedir_entero("Cupo máximo: "))
+            curso = Curso(
+                self._pedir("Código: "),
+                self._pedir("Nombre: "),
+                self._pedir_entero("Créditos: "),
+                self._pedir_entero("Cupo máximo: "),
+            )
             id_doc = self._pedir("Identificación del docente (Enter si no hay): ")
             if id_doc:
                 docente = self.__repo_doc.buscar_por_id(id_doc)
@@ -162,4 +169,3 @@ class Menu:
                 print("Error de base de datos:", error)
             except Exception as error:  # pylint: disable=broad-except
                 print("Ocurrió un error:", error)
-                

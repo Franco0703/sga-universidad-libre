@@ -34,6 +34,8 @@ class Matricula:
         detalle = ", ".join(c.mostrar_info() for c in self.__calificaciones)
         if not detalle:
             detalle = "Sin calificaciones"
-        return (f"MATRICULA | {self.__estudiante.get_nombre()} en "
-                f"{self.__curso.get_nombre()} | Promedio: {self.promedio():.1f} | "
-                f"{detalle}")
+        return (
+            f"MATRICULA | {self.__estudiante.get_nombre()} en "
+            f"{self.__curso.get_nombre()} | Promedio: {self.promedio():.1f} | "
+            f"{detalle}"
+        )

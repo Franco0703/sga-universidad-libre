@@ -1,3 +1,4 @@
+"""Clase Docente, hija de Persona."""
 from modelos.persona import Persona
 
 
@@ -32,6 +33,8 @@ class Docente(Persona):
             self.__cursos.append(curso)
 
     def mostrar_info(self):
-        return (f"DOCENTE | ID: {self.get_id()} | {self.get_nombre()} | "
-                f"Especialidad: {self.__especialidad} | Título: {self.__titulo} | "
-                f"Cursos que dicta: {len(self.__cursos)}")
+        return (
+            f"DOCENTE | ID: {self.get_id()} | {self.get_nombre()} | "
+            f"Especialidad: {self.__especialidad} | Título: {self.__titulo} | "
+            f"Cursos que dicta: {len(self.__cursos)}"
+        )

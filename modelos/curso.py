@@ -56,6 +56,8 @@ class Curso:
             nombre_docente = "Sin docente"
         else:
             nombre_docente = self.__docente.get_nombre()
-        return (f"CURSO | {self.__codigo} | {self.__nombre} | "
-                f"Créditos: {self.__creditos} | Cupo: {self.__cupo_maximo} | "
-                f"Docente: {nombre_docente}")
+        return (
+            f"CURSO | {self.__codigo} | {self.__nombre} | "
+            f"Créditos: {self.__creditos} | Cupo: {self.__cupo_maximo} | "
+            f"Docente: {nombre_docente}"
+        )

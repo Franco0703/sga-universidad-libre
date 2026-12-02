@@ -1,3 +1,4 @@
+"""Repositorio de cursos en MySQL."""
 import os
 
 import mysql.connector

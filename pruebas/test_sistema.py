@@ -26,7 +26,9 @@ def test_nombre_vacio_lanza_error():
 
 def test_persona_es_abstracta():
     with pytest.raises(TypeError):
-        Persona("1", "Ana", "ana@correo.com")  # pylint: disable=abstract-class-instantiated
+        Persona(
+            "1", "Ana", "ana@correo.com"
+        )  # pylint: disable=abstract-class-instantiated
 
 
 def test_calificacion_invalida():

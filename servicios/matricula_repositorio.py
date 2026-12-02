@@ -16,13 +16,15 @@ class MatriculaRepositorio:
             cur = con.cursor()
             cur.execute(
                 "INSERT INTO matriculas (estudiante_id, curso_codigo) VALUES (%s, %s)",
-                (est_id, cur_cod))
+                (est_id, cur_cod),
+            )
             matricula_id = cur.lastrowid
             for cal in matricula.get_calificaciones():
                 cur.execute(
                     "INSERT INTO calificaciones (matricula_id, actividad, nota) "
                     "VALUES (%s, %s, %s)",
-                    (matricula_id, cal.get_actividad(), cal.get_nota()))
+                    (matricula_id, cal.get_actividad(), cal.get_nota()),
+                )
             con.commit()
             cur.close()
         finally:
@@ -35,7 +37,9 @@ class MatriculaRepositorio:
             cur = con.cursor()
             cur.execute(
                 "INSERT INTO calificaciones (matricula_id, actividad, nota) "
-                "VALUES (%s, %s, %s)", (matricula_id, actividad, nota))
+                "VALUES (%s, %s, %s)",
+                (matricula_id, actividad, nota),
+            )
             con.commit()
             cur.close()
         finally:
@@ -54,7 +58,8 @@ class MatriculaRepositorio:
                 matricula = Matricula(estudiante, curso)
                 cur.execute(
                     "SELECT actividad, nota FROM calificaciones WHERE matricula_id = %s",
-                    (mat_id,))
+                    (mat_id,),
+                )
                 for actividad, nota in cur.fetchall():
                     matricula.agregar_calificacion(actividad, float(nota))
                 matriculas.append(matricula)
@@ -76,9 +81,11 @@ class MatriculaRepositorio:
 
     def listar_con_id(self):
         """Devuelve tuplas (id, nombre del estudiante, nombre del curso)."""
-        sql = ("SELECT m.id, e.nombre, c.nombre FROM matriculas m "
-               "JOIN estudiantes e ON e.id = m.estudiante_id "
-               "JOIN cursos c ON c.codigo = m.curso_codigo ORDER BY m.id")
+        sql = (
+            "SELECT m.id, e.nombre, c.nombre FROM matriculas m "
+            "JOIN estudiantes e ON e.id = m.estudiante_id "
+            "JOIN cursos c ON c.codigo = m.curso_codigo ORDER BY m.id"
+        )
         con = obtener_conexion()
         try:
             cur = con.cursor()
@@ -91,8 +98,10 @@ class MatriculaRepositorio:
 
     def buscar_id(self, estudiante_id, curso_codigo):
         """Devuelve el id de la matrícula de un estudiante en un curso, o None."""
-        sql = ("SELECT id FROM matriculas "
-               "WHERE estudiante_id = %s AND curso_codigo = %s")
+        sql = (
+            "SELECT id FROM matriculas "
+            "WHERE estudiante_id = %s AND curso_codigo = %s"
+        )
         con = obtener_conexion()
         try:
             cur = con.cursor()

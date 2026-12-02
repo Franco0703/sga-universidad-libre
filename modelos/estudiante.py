@@ -1,3 +1,4 @@
+"""Clase Estudiante, hija de Persona."""
 from modelos.persona import Persona
 
 
@@ -33,6 +34,8 @@ class Estudiante(Persona):
         self.__promedio = valor
 
     def mostrar_info(self):
-        return (f"ESTUDIANTE | ID: {self.get_id()} | {self.get_nombre()} | "
-                f"Código: {self.__codigo} | Programa: {self.__programa} | "
-                f"Promedio: {self.__promedio:.1f}")
+        return (
+            f"ESTUDIANTE | ID: {self.get_id()} | {self.get_nombre()} | "
+            f"Código: {self.__codigo} | Programa: {self.__programa} | "
+            f"Promedio: {self.__promedio:.1f}"
+        )

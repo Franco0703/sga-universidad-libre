@@ -1,3 +1,4 @@
+"""Estudiante de la universidad."""
 from database.conexion import obtener_conexion
 from modelos.estudiante import Estudiante
 
@@ -6,10 +7,17 @@ class EstudianteRepositorio:
     """Guarda y consulta estudiantes en MySQL (patrón repositorio)."""
 
     def guardar(self, est):
-        sql = ("INSERT INTO estudiantes (id, nombre, email, codigo, programa) "
-               "VALUES (%s, %s, %s, %s, %s)")
-        datos = (est.get_id(), est.get_nombre(), est.get_email(),
-                 est.get_codigo(), est.get_programa())
+        sql = (
+            "INSERT INTO estudiantes (id, nombre, email, codigo, programa) "
+            "VALUES (%s, %s, %s, %s, %s)"
+        )
+        datos = (
+            est.get_id(),
+            est.get_nombre(),
+            est.get_email(),
+            est.get_codigo(),
+            est.get_programa(),
+        )
         con = obtener_conexion()
         try:
             cur = con.cursor()
@@ -20,8 +28,10 @@ class EstudianteRepositorio:
             con.close()
 
     def buscar_por_id(self, id_est):
-        sql = ("SELECT id, nombre, email, codigo, programa "
-               "FROM estudiantes WHERE id = %s")
+        sql = (
+            "SELECT id, nombre, email, codigo, programa "
+            "FROM estudiantes WHERE id = %s"
+        )
         con = obtener_conexion()
         try:
             cur = con.cursor()
@@ -33,8 +43,10 @@ class EstudianteRepositorio:
         return Estudiante(*fila) if fila else None
 
     def listar_todos(self):
-        sql = ("SELECT id, nombre, email, codigo, programa "
-               "FROM estudiantes ORDER BY nombre")
+        sql = (
+            "SELECT id, nombre, email, codigo, programa "
+            "FROM estudiantes ORDER BY nombre"
+        )
         con = obtener_conexion()
         try:
             cur = con.cursor()
