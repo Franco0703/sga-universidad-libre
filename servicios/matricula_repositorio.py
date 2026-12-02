@@ -88,3 +88,17 @@ class MatriculaRepositorio:
         finally:
             con.close()
         return filas
+
+    def buscar_id(self, estudiante_id, curso_codigo):
+        """Devuelve el id de la matrícula de un estudiante en un curso, o None."""
+        sql = ("SELECT id FROM matriculas "
+               "WHERE estudiante_id = %s AND curso_codigo = %s")
+        con = obtener_conexion()
+        try:
+            cur = con.cursor()
+            cur.execute(sql, (estudiante_id, curso_codigo))
+            fila = cur.fetchone()
+            cur.close()
+        finally:
+            con.close()
+        return fila[0] if fila else None

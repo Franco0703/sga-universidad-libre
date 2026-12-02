@@ -2,6 +2,7 @@ from modelos.estudiante import Estudiante
 from modelos.docente import Docente
 from modelos.curso import Curso
 from modelos.matricula import Matricula
+from modelos.calificacion import Calificacion
 from servicios.estudiante_repositorio import EstudianteRepositorio
 from servicios.docente_repositorio import DocenteRepositorio
 from servicios.curso_repositorio import CursoRepositorio
@@ -108,18 +109,18 @@ class Menu:
             self.__repo_mat.guardar(Matricula(est, curso))
             print("Matrícula registrada.")
         elif opcion == "2":
-            self.__listar_ids_matricula()
-            mat_id = self._pedir_entero("ID de la matrícula: ")
+            est_id = self._pedir("ID del estudiante: ")
+            curso_cod = self._pedir("Código del curso: ")
+            mat_id = self.__repo_mat.buscar_id(est_id, curso_cod)
+            if mat_id is None:
+                raise ValueError("Ese estudiante no está matriculado en ese curso")
             actividad = self._pedir("Actividad: ")
             nota = float(self._pedir("Nota (0.0 a 5.0): "))
+            Calificacion(actividad, nota)  # valida el rango (lanza ValueError)
             self.__repo_mat.agregar_calificacion(mat_id, actividad, nota)
             print("Calificación guardada.")
         else:
             print("Opción no válida.")
-
-    def __listar_ids_matricula(self):
-        for mat_id, estudiante, curso in self.__repo_mat.listar_con_id():
-            print(f"  ID {mat_id}: {estudiante} en {curso}")
 
     # ---------- reportes ----------
     def _menu_reportes(self):
@@ -161,3 +162,4 @@ class Menu:
                 print("Error de base de datos:", error)
             except Exception as error:  # pylint: disable=broad-except
                 print("Ocurrió un error:", error)
+                
