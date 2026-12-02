@@ -73,3 +73,18 @@ class MatriculaRepositorio:
             cur.close()
         finally:
             con.close()
+
+    def listar_con_id(self):
+        """Devuelve tuplas (id, nombre del estudiante, nombre del curso)."""
+        sql = ("SELECT m.id, e.nombre, c.nombre FROM matriculas m "
+               "JOIN estudiantes e ON e.id = m.estudiante_id "
+               "JOIN cursos c ON c.codigo = m.curso_codigo ORDER BY m.id")
+        con = obtener_conexion()
+        try:
+            cur = con.cursor()
+            cur.execute(sql)
+            filas = cur.fetchall()
+            cur.close()
+        finally:
+            con.close()
+        return filas
