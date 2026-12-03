@@ -5,8 +5,8 @@ Proyecto final de Programación I, Universidad Libre Seccional Pereira
 
 ## Integrantes
 - Santiago Franco
-- (compañero 2)
-- (compañero 3)
+- Jeronimo Villa    
+
 
 ## Descripción
 Programa de consola en Python para gestionar estudiantes, docentes, cursos,
